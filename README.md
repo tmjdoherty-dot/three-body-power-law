@@ -239,4 +239,5 @@ write-up, including superseded results. `notes/logbook.md` is the run-by-run log
    natural tool.
 2. An outcome theory with explicit L-dependence. The 3D form fails at both spin extremes for Newton but holds
    throughout for steep forces.
-3. The curvature of the reduced dynamics as a function of n, to 
+3. The curvature of the reduced dynamics as a function of n, to test whether the rise of Λ above n ≈ 4/3 is geometric.
+4. The 3D (non-planar) problem under the same force laws.
