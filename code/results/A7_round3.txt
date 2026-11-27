@@ -1,0 +1,41 @@
+(1)(i) |E_b| vs rho_min: Spearman rank correlation of |E_b| with rho_min^-n, and median |E_b| rho_min^n by |E_b| bin
+  n=0.750  rho_s(all)= 0.63  rho_s(|Eb|>3)= 0.75   median |Eb| rho^n per bin:   0.61   0.65   0.67   0.67    -  
+  n=1.000  rho_s(all)= 0.59  rho_s(|Eb|>3)= 0.77   median |Eb| rho^n per bin:   0.42   0.47   0.51   0.54    -  
+  n=1.333  rho_s(all)= 0.52  rho_s(|Eb|>3)= 0.71   median |Eb| rho^n per bin:   0.42   0.44   0.36   0.34   0.37
+  n=1.500  rho_s(all)= 0.58  rho_s(|Eb|>3)= 0.70   median |Eb| rho^n per bin:   0.35   0.43   0.41   0.41   0.42
+  n=1.667  rho_s(all)= 0.65  rho_s(|Eb|>3)= 0.74   median |Eb| rho^n per bin:   0.35   0.44   0.48   0.46   0.41
+  n=1.800  rho_s(all)= 0.68  rho_s(|Eb|>3)= 0.71   median |Eb| rho^n per bin:   0.37   0.40   0.48   0.50   0.48
+
+(1)(ii) P(rho_min < rho): local log-slopes at small rho (pred 2; flux-equivalent 2 - n)
+  n=0.750 q=0.0   2-n=1.25  rho/median: P(<.02,.04,.08,.16,.32) counts [0, 3, 22, 93, 432]  slopes   nan  2.87  2.08  2.22   min rho/median 0.0249
+  n=1.000 q=0.0   2-n=1.00  rho/median: P(<.02,.04,.08,.16,.32) counts [0, 2, 14, 80, 436]  slopes   nan  2.81  2.51  2.45   min rho/median 0.0343
+  n=1.000 q=0.01  2-n=1.00  rho/median: P(<.02,.04,.08,.16,.32) counts [0, 0, 0, 24, 284]  slopes   nan   nan   nan  3.56   min rho/median 0.1031
+  n=1.333 q=0.0   2-n=0.67  rho/median: P(<.02,.04,.08,.16,.32) counts [0, 2, 17, 127, 512]  slopes   nan  3.09  2.90  2.01   min rho/median 0.0325
+  n=1.500 q=0.0   2-n=0.50  rho/median: P(<.02,.04,.08,.16,.32) counts [0, 6, 32, 141, 492]  slopes   nan  2.42  2.14  1.80   min rho/median 0.0239
+  n=1.500 q=0.01  2-n=0.50  rho/median: P(<.02,.04,.08,.16,.32) counts [0, 1, 25, 124, 474]  slopes   nan  4.64  2.31  1.93   min rho/median 0.0325
+  n=1.667 q=0.0   2-n=0.33  rho/median: P(<.02,.04,.08,.16,.32) counts [0, 14, 53, 192, 575]  slopes   nan  1.92  1.86  1.58   min rho/median 0.0240
+  n=1.800 q=0.0   2-n=0.20  rho/median: P(<.02,.04,.08,.16,.32) counts [1, 10, 32, 116, 453]  slopes  3.32  1.68  1.86  1.97   min rho/median 0.0186
+
+(3) pericentre mix and chaos: share of pericentres with l<0.03 / l<0.1, and within-n logistic regression
+    regular ~ 1 + nrel + N(l<0.1)   (coefficients per unit; t-ratio)
+  n=0.750  share l<.03 0.0279  l<.1 0.0977  peri/exchange   11.7 | coef nrel -0.304 (-27.2), head-on(l<.1) -0.018 (-7.4), other peri -0.0140 (-13.0)  N=7064
+  n=1.000  share l<.03 0.0382  l<.1 0.1104  peri/exchange    6.1 | coef nrel -0.286 (-29.3), head-on(l<.1) -0.022 (-9.8), other peri -0.0244 (-15.4)  N=7678
+  n=1.333  share l<.03 0.0609  l<.1 0.1396  peri/exchange    7.4 | coef nrel -0.474 (-37.5), head-on(l<.1) -0.028 (-11.7), other peri -0.0261 (-16.9)  N=7941
+  n=1.500  share l<.03 0.0239  l<.1 0.0995  peri/exchange    8.3 | coef nrel -0.872 (-38.3), head-on(l<.1) -0.008 (-4.4), other peri -0.0084 (-8.9)  N=7962
+  n=1.667  share l<.03 0.0007  l<.1 0.0100  peri/exchange    8.3 | coef nrel -1.227 (-39.0), head-on(l<.1) -0.124 (-3.7), other peri -0.0038 (-5.9)  N=7975
+  n=1.800  share l<.03 0.0003  l<.1 0.0011  peri/exchange    5.4 | coef nrel -1.365 (-34.8), head-on(l<.1) +0.501 (+2.5), other peri -0.0058 (-6.6)  N=7978
+
+(2) matched ensembles: rotating (rot) vs scattering (sca) at the same E = -1, L/L0, masses
+  n     L/L0  mu   | P(mu escapes) rot      sca      | median|Eb| rot  sca | KS p(|Eb|) | median tau rot sca | esc% rot sca
+  1.000  0.3  0.5 | 0.829±0.005  0.838±0.005 |  1.439  1.414 |  7.59e-13 |     8.0    5.1 |  99.1  99.4
+  1.000  0.3  1.0 | 0.301±0.006  0.260±0.006 |  1.396  1.310 |  1.18e-17 |    25.0   27.4 |  98.0  97.7
+  1.000  0.3  2.0 | 0.024±0.002  0.039±0.003 |  1.399  1.621 |  5.60e-51 |    17.4   19.8 |  97.8  97.3
+  1.000  0.7  0.5 | 0.795±0.005  0.883±0.004 |  1.400  1.358 |  5.36e-32 |     5.5    4.0 |  98.9  99.4
+  1.000  0.7  1.0 | 0.334±0.006  0.328±0.006 |  1.340  1.274 |  4.28e-16 |    24.3   24.2 |  98.2  98.0
+  1.000  0.7  2.0 | 0.025±0.002  0.028±0.002 |  1.438  1.696 |  2.32e-61 |    15.4   11.0 |  98.2  98.2
+  1.500  0.3  0.5 | 0.745±0.006  0.804±0.005 |  1.713  2.063 |  9.05e-36 |     3.6    3.6 |  99.8  99.9
+  1.500  0.3  1.0 | 0.378±0.006  0.357±0.006 |  1.647  1.600 |  4.87e-03 |     5.6    8.5 |  99.8  99.6
+  1.500  0.3  2.0 | 0.077±0.003  0.111±0.004 |  1.569  1.673 |  2.26e-10 |     7.7    6.6 |  99.7  99.6
+  1.500  0.7  0.5 | 0.687±0.006  0.807±0.005 |  1.615  1.400 |  8.14e-51 |     3.5    4.8 |  99.9  99.8
+  1.500  0.7  1.0 | 0.318±0.006  0.175±0.005 |  1.611  1.709 |  6.01e-11 |     6.4    3.1 |  99.7  99.7
+  1.500  0.7  2.0 | 0.054±0.003  0.081±0.004 |  1.597  3.058 |  0.00e+00 |     8.5    2.8 |  99.7  99.9

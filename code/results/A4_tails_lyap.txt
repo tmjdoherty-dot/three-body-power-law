@@ -1,0 +1,18 @@
+E3: local cumulative slopes of S(t) between t = [30, 100, 300, 1000, 3000, 9000]
+  n=0.500 N=2998 pred 0.400 | S(9000)=0.1027 | slopes  0.15  0.34  0.53  0.48  0.44  (last two ±0.03, ±0.03; badE 0.1%, step-cap 0.0%)
+  n=0.750 N=2964 pred 0.545 | S(9000)=0.0152 | slopes  0.54  0.82  0.72  0.57  0.64  (last two ±0.07, ±0.10; badE 1.2%, step-cap 0.0%)
+  n=1.000 N=3000 pred 0.667 | S(9000)=0.0060 | slopes  0.78  1.02  0.97  0.46  0.73  (last two ±0.09, ±0.17; badE 0.0%, step-cap 0.0%)
+  n=1.333 N=3000 pred 0.800 | S(9000)=0.0013 | slopes  1.20  0.87  0.73  0.79  0.63  (last two ±0.29, ±nan; badE 0.0%, step-cap 0.0%)
+
+Per-exchange amplification: k* (50% regular, logistic fit in number of pair exchanges) vs nudge size
+  n      k*(1e-4)  k*(1e-7)  k*(1e-10)   ln(Lambda) from 1e-7 vs 1e-10   Lambda   (1e-4 saturated, not used)
+  0.500       nan      7.20       nan          nan                 nan
+  0.750      0.00      8.00     16.20         0.84                 2.3
+  1.000      0.00      8.05     16.55         0.81                 2.3
+  1.333      1.10      8.00     14.95         0.99                 2.7
+  1.500      0.55      5.65     10.00         1.59                 4.9
+  1.600       nan      4.95       nan          nan                 nan
+  1.667      0.00      4.35      7.40         2.26                 9.6
+  1.750       nan      3.25       nan          nan                 nan
+  1.800      0.00      2.65      5.80         2.19                 9.0
+  1.900      0.00      1.15      4.30         2.19                 9.0

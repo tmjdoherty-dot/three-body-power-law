@@ -1,0 +1,57 @@
+# Logbook: three-body problem under other force laws (V = −m_i m_j / rⁿ)
+
+Track folder: `physics_threebody/`. Tags: ✅ confirmed · ❌ dead end · ❓ unexplained · 🔍 next
+
+## Weird list
+1. Median lifetime (in crossing times at E = −1) collapses as n grows: ~30 at n = 1, 6.5 at n = 4/3, ~4 at n = 3/2, ~3 at n = 1.8; ~60–130 at n = ½ (40 runs each, B1/B0). Candidate cause: the predicted binary-energy spectrum |E_b|^(−2/n) gets broad as n → 2, so hard binaries and fast ejections dominate. ❓
+2. At n ≥ 4/3 the escaper sequence mostly agrees between integrator tolerances 1e-10 and 1e-12 (e.g. 15/16 at n = 3/2), at n = 1 much less. Hints at *less* sensitivity near the strong force, against prediction T3. Could just be shorter lifetimes (fewer chances to diverge). ❓
+3. n = ¼: 0 of 8 cold starts escaped within 1000 crossing times (predicted cumulative tail exponent only 0.22). ❓
+
+## Candidate list (2026-11-27, novelty notes)
+- **Three-body escape statistics vs force law** (this track). Two search rounds (general, then focused: Stone–Leigh, Kol flux theory, Manwadkar/Trani/Leigh Lévy flights, "strong force" Montgomery, MOND/log, chaotic scattering with power-law tails): every escape-statistics paper is Newtonian; nothing on the n-dependence. Unknown.
+- Branched flow in hyperuniform media: nothing found; payoff unclear. Not run.
+- Lucky-sieve error as a KPZ interface: unknown, but maths lane. Not run.
+- Chiral-drop rainbows: known (chiral spheres give three first-order rainbows, Chinese Optics Letters 13, 121602, 2015). Not run.
+- Kelvin wake angle for general dispersion: mostly known (Rabaud–Moisy 2013; Darmon et al.). Not run.
+
+## Predictions written before the production runs
+- **T1 lifetime tail.** Long lifetimes come from bound excursions (Lévy flights) of the outer body with energy ε → 0⁻. Outer radial period ∝ |ε|^−(n+2)/(2n) ⇒ P(τ > t) ∝ t^−2n/(n+2). n = 1 gives 2/3 (known; differential −5/3). Predicted cumulative exponents: n = ½: 0.400, ¾: 0.545, 1: 0.667, 4/3: 0.800, 3/2: 0.857, 1.6: 0.889, 5/3: 0.909, 1.75: 0.933, 1.8: 0.947, 1.9: 0.974.
+- **T2 outcomes (planar, L = 0, emissivity-blind flux theory).** Outgoing flux of the escaper at fixed L_out = −L_b is ∝ μ_out (energy-independent). Binary phase volume at fixed (E_b, L_b) = radial period T_r(E_b, L_b); ∫ dL_b T_r ∝ μ_b k_b^{2/n} |E_b|^{−2/n}. Hence f(|E_b|) ∝ |E_b|^{−2/n} on |E_b| ≥ |E| and P(i escapes) ∝ m_i^{−2/n}.
+- **T3 regularity.** Montgomery: the strong-force (n = 2) zero-energy shape-sphere metric is negatively curved almost everywhere ⇒ expect the regular fraction (Trani et al. 2024: up to 32% at n = 1) to shrink as n → 2 and grow as n → 0. (Weird #2 already leans the other way.)
+
+## Methods notes
+- Planar, Agekyan–Anosova cold starts (zero velocity, zero angular momentum), positions rescaled to E = −1. Crossing time t_cr = R^((n+2)/2), R = 3^(1/n).
+- Plain Jacobi-coordinate DP5(4) with dt = U^−(n+2)/(2n) ds works for n < 1 (dE ~1e-8) but fails for n ≥ 1.5 (dE up to 1e25): pericentres scale as L^(2/(2−n)) and go below 1e-20.
+- Fix: generalized Levi-Civita r = w^p, p = 2/(2−n), with dt = |r|ⁿ dτ; the pair term becomes the constant m_j m_k. Single-valued only for integer p, i.e. n = 2 − 2/p (the same set where McGehee 1981 shows collisions are regularizable). dE ~1e-10 at rtol 1e-12, ~40 ms per run locally.
+
+## Entries
+- **B0** plain integrator, 40 runs per n: n = ½ fine (dE med 3e-9), n = 1 fine at rtol 1e-11 (med 3e-7, worst 0.14), n = 1.5/1.9 broken. Est. 2 min, actual ~9 min (n = 1.9 hit the 2e7 step cap). ❌ → regularized version.
+- **B1** regularized integrator, p = 2, 3, 4, 6, 10, 40 runs each: dE ≤ 1e-8 everywhere at rtol 1e-12; n = 1 statistics match the plain integrator. ✅
+- **B2** plain, n = ¼, ½, ¾ with t_max = 1000 t_cr: 0.1–4 s per run; n = ¼ never escapes. n = ¼ gets 2000 starts only.
+- **E1/E2 launched on Modal** (app `threebody-forcelaw`): E1 = 20k equal-mass cold starts × 2 (nudged 1e-7) for n = ½, ¾, 1, 4/3, 3/2, 1.6, 5/3, 1.75, 1.8, 1.9 (+2k at n = ¼); E2 = masses (1, 1, μ), μ ∈ {¼, ½, 2, 4}, 4k starts each for n = ½, ¾, 1, 4/3, 3/2, 5/3, 1.8. Est. ~25k core-s, 10–20 min wall.
+- **Lit (decisive novelty check):** Dandekar, Springer, Zard, Trani, Kol, Birnholtz, arXiv:2608.30414 (31 Aug 2026, planar Newtonian flux theory vs simulations), Sec. 5 verbatim: "Other possible directions for future research include: (a) performing simulations in the regime L≤L0 and comparing the results with theoretical predictions, and (b) extending the analysis to general power-law interaction potentials rather than restricting it to Newtonian gravity to test the robustness of the predictive power of statistical theories." This track does both (L = 0, n varied). Their runs: L ≥ L0 only; lifetime tail −1.651 to −1.721 (pred −5/3); planar sims match Kol's *3D* emissivity-blind P_s at 1% and miss the 2D one. Open, and on the leading group's to-do list.
+- **E2 done** (111,960 runs, ~6 min wall). Light-body preference weakens steadily with n (mass-4 body escapes 0% at n = ½, 2–6% for n ≥ 4/3): T2 sign ✅. Magnitude ❌ for n ≥ ¾: P(heavy escapes) is 2–5× below μ^(−2/n)/(2+μ^(−2/n)), and the effective exponent differs between mass ratios at the same n (n = 1: 2.4, 2.8, 4.1, 2.7), so it is not a single power law. Restricting to long lifetimes (τ > 30) or many exchanges (≥ 20) does not fix it. At n = ½ the formula is close (μ = 2: 0.031 vs 0.030; μ = 4: 0 vs 0.002). Kol's 3D formula doesn't fit L = 0 either (n = 1, μ = 2: 0.039 vs 0.022). ❓ planar L = 0 outcome theory missing at every n.
+- **E1 done** (202k start pairs × 2, 11.6 core-h, est. 10–20 min wall, actual 4.4 min). Energy fine (> 99% under 1e-5). Late-time tail slopes match t^(−2n/(n+2)) for n ≥ 4/3; n ≤ 1 not converged by t = 900. Raw regular fraction non-monotonic: 4 / 16 / 20 / 38 / 41 / 41 / 35 / 22 / 13.5 / 2.7% for n = ½ … 1.9. |E_b| MLE slopes 5.6 → 2.0, always steeper than 2/n by +0.9 to +1.6.
+- **A3 controls:** (ii) escaper-energy density at 0⁺ is flat (γ ≈ 0) at all n, so the T1 assumption holds ✅. (iii) At fixed lifetime or fixed number of pair exchanges, the regular fraction falls monotonically with n (5–10 exchanges: ~50% for n ≤ 4/3, then 24 / 16 / 4 / 1.2 / 0.1%). The hump was a lifetime-mix artifact; weird #2 resolved ✅. T3 holds.
+- **E3** (t_max = 1e4, 3k runs each, n = ½, ¾, 1, 4/3; 3.0 core-h, 2.8 min wall): late slopes 0.44±0.03 / 0.64±0.10 / 0.73±0.17 / 0.79±0.29 [corrected in A10: n = 4/3's [3000, 9000] slope is 0.63±0.36; 0.79 was the [1000, 3000] window; uniform recompute gives ¾: 0.61±0.09] vs 0.400 / 0.545 / 0.667 / 0.800 ✅. Pooled over all n: χ² 5.5 (10 points) vs 75 for "2/3 everywhere" [A10 uniform recompute: 63].
+- **E4** (nudges 1e-4 and 1e-10, 5k starts × 7 n; 2.3 core-h, 2.7 min wall): 1e-4 is saturated (k* pinned at 0) and unused. Amplification per pair exchange Λ = 2.3 (¾, 1), 2.7 (4/3), 4.9 (3/2), ~9–10 (5/3, 1.8, 1.9; floor-limited) ✅.
+- **Lit:** force-law dependence of three-body Lyapunov times: nothing found (extended search). Nearest: post-Newtonian terms *reduce* chaos (arXiv:2410.15410), but those are velocity-dependent, not a power-law change.
+- Weird #4 (new): the measured |E_b| exponent ≈ 2/n + 1 (offset +0.9 to +1.6, ~+1 for n ≥ 1.6). A constant offset suggests one missing factor in the L = 0 flux theory. ❓ 🔍
+- Write-up: `threebody_forcelaw.md`. Total 668k integrations, 20.1 core-h on Modal.
+
+## Round 2 (follow-ups)
+- **A5** (E1 data): at fixed E_b, median |L_b|/L_max is flat across energy bins (0.6 at n = 1, ~0.4 for n ≥ 3/2), so the L-range scaling is right. Asymptotic |E_b| local slopes ≈ 2/n + 1 at every n (3.0, 2.5, 2.3, 2.2, 2.1–2.2, 2.0). ✅ empirical law; weird #4 sharpened.
+- **E5** Bertrand-dip test (8k starts × n = ½, 0.6, ¾, 0.9, 1, 4/3, 3/2; nudges 1e-6/1e-8/1e-10; t_max 300; 8.4 core-h, 4.2 min wall, est. 5–15). Prediction: Λ minimal at n = 1 (zero precession shear). Result: Λ = 2.55 / 2.30 / 2.46 / 2.56 / 2.41 / 2.72 / 5.03, flat to n = 4/3. ❌ falsified. Jump between 4/3 and 3/2 unexplained. ❓
+- **E6** spinning starts (q = 0.1, 0.5; masses 1, ½, 2; 4k each; 7.7 core-h, 4.1 min wall). Newton at q = 0.1 (L ≈ 3 L₀) matches 2D × μ_out (0.658 vs 0.667, 0.102 vs 0.111) ✅. For n ≥ 4/3 at q = 0.1, heavy-body escape is ~½ of the prediction ❌. Spin steepens |E_b| (n = 1: ~7 at q = 0.1). The paper's own 2D formula (Eq. 16: P ∝ L₀², no μ_out; verified verbatim) fits neither ensemble; their 3D form fits theirs (0.562 vs quoted 0.559) but not ours. No single formula even for Newton. ❓
+- **E7** tiny spins (q = 0, 0.001, 0.01; n = 1, 3/2, 1.8; 8k each; 0.9 core-h, 39 s wall): the 2/n + 1 law holds for q ≤ 0.01, with a hard-end cutoff appearing at n = 1, q = 0.01. A smooth low-spin limit, not a triple-collision singularity ✅. q = 0 reproduces E1 under the new code ✅.
+- Code note: `cold_start` now takes q (rigid rotation, kinetic/|potential| = q) and both integrators take V0. Round-2 Modal job: `modal_jobs/tb_modal2.py` (app `threebody-forcelaw-2`).
+
+## Round 3
+- **Correction:** the round-1 escaper flux factor μ_out was an algebra slip (velocity p/μ dropped). The correct emissivity-blind 2D formula is the paper's Eq. 16 with no escaper mass factor. The |E_b|^(−2/n) prediction is unchanged. ❌ for the μ_out derivation.
+- **Instrumentation:** runs now record I_min (smallest moment of inertia), its time, and pericentre ℓ-histograms. Matched initial conditions: `rotating_matched` (rotation solved on the rising branch of L/L₀(Ω); the first version bisected the wrong branch and returned nothing) and `scatter_matched` (paper-style binary plus a single at rest at 10). Both hit E = −1 and L/L₀ exactly.
+- **E8** (cold L = 0, 8k × 6 n, nudge 1e-8, + q = 0.01 at n = 1, 3/2; 1.9 core-h, 82 s wall, est. ~5 min): |E_b| tracks ρ_min⁻ⁿ (Spearman 0.70–0.77 for hard binaries) ✅; P(ρ_min < ρ) slope ≈ 2 at every n (1.6–2.9, no n-trend; flux-equivalent 2 − n ruled out at large n) ✅ ⇒ explains |E_b|^−(1+2/n). Sundman floor at q = 0.01 visible ✅. Head-on pericentres (ℓ < 0.03) become rare for n ≥ 5/3 (0.07%) and do not predict chaos beyond ordinary pericentres; the per-exchange logistic coefficient carries the n-dependence (−0.30 → −1.37). Pair-passage mechanism ❌.
+- **E9** (matched ensembles, rot vs sca, L/L₀ = 0.3, 0.7, 3 mass sets, n = 1, 3/2, 6k each; 1.3 core-h, 48 s wall): all runs χ² = 938/12 between preparations; ≥ 10 exchanges 71; ≥ 30 exchanges 6.0/9 ✅. Memory sits in prompt encounters only.
+- **A8** formula test on resonant runs (≥ 30 exchanges), 39 cells over E2/E6/E9: generalized 3D (μ_B k^(2/n))^(3/2) gives χ² 17/8 (L/L₀ = 0.3) and 18/7 (0.7) at n = 1 *and* 3/2 ✅; fails at L = 0 for n ≤ 1 (16,025/20 overall, dominated by n = ½) and at L ≈ 3 L₀ (546/4, where the μ_out variant fits 22/4). The round-2 "fails beyond Newton" verdict is withdrawn: it used the wrong formula on prompt-contaminated runs.
+- **E10** formula map (rot L/L₀ 0.1–2.0 × n = 1…1.8 × μ = ½, 2; sca at 0.3/0.7 for n = 4/3, 5/3, 1.8; 6–10k per cell; 6.2 core-h, 127 s wall, est. ~7 core-h / few min): generalized 3D formula fits n ≥ 5/3 across L/L₀ = 0.1–2 (χ² ≈ 1/cell); Newton only in a middle window, failing at high spin (722/4). Formula works better the steeper the force ✅. No preparation memory at the new n (χ² ≈ 24/19).
+- Code note: `a8_formulas.py` now has a `main()` guard (importing it from `a9_formula_map.py` had re-run its analysis).
+- Write-up for GitHub: `../threebody_github/`.
